@@ -1,12 +1,19 @@
-
 import { GoogleGenAI, Modality } from "@google/genai";
 import { DOCUMENT_CONTEXT } from "../constants";
 import { Message } from "../types";
 
-const API_KEY = process.env.API_KEY;
+// --- IMPORTANT SECURITY WARNING ---
+// The API key is hardcoded below as requested for immediate functionality in a browser-only environment.
+// !! DO NOT commit this code to a public GitHub repository. !!
+// Anyone who can see this code will have access to your API key, which could lead to unauthorized use and charges on your account.
+// For a secure deployment on platforms like Vercel, you should remove the key from the code
+// and set it as an Environment Variable named `API_KEY` in your project settings.
+const API_KEY = "AIzaSyCLtyZnT_fYDt9Y4BDMWC3bE9xCUPCfJvg";
+
 
 if (!API_KEY) {
-  throw new Error("API_KEY environment variable not set");
+  // This check is unlikely to fail now but is kept as a safeguard.
+  throw new Error("API_KEY is not defined.");
 }
 
 const ai = new GoogleGenAI({ apiKey: API_KEY });
